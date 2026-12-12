@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sesión 06: Marco Jurídico Nacional y Organismos Reguladores (Edición Accesible ACACIA / UDL)</title>
+    <style>
+        /* ==========================================================================
+           SISTEMA DE ACCESIBILIDAD UNIVERSAL (Guía ACACIA / UDL / WCAG 2.1 AAA)
+           - Tipografía sin gracias (Sans-Serif): Trebuchet MS (Sección 3.1 ACACIA)
+           - Tamaño base >= 20px (~15-22pt escalable hasta 28px; nunca < 14pt - Sección 3.2)
+           - Independencia del color: bordes, símbolos, jerarquía numérica y etiquetas (Sección 4.8 y 4.11)
+           ========================================================================== */
+        :root {
+            --bg-primary: #F8FAFC;
+            --bg-secondary: #FFFFFF;
+            --bg-accent: #EFF6FF;
+            --text-primary: #0F172A;
+            --text-secondary: #1E293B;
+            /* Paleta Institucional UADY / ACACIA Alto Contraste */
+            --brand-primary: #1E3A8A;      /* Azul marino profundo (Contraste > 10:1) */
+            --brand-acacia: #6B1D5C;       /* Púrpura institucional ACACIA (Contraste > 9:1) */
+            --brand-gold: #854D0E;         /* Dorado oscuro accesible (Contraste > 7:1) */
+            --status-ok-bg: #E0F2FE;
+            --status-ok-border: #0369A1;
+            --status-warn-bg: #FEF3C7;
+            --status-warn-border: #92400E;
+            --status-crit-bg: #FEE2E2;
+            --status-crit-border: #991B1B;
+            --border-color: #94A3B8;
+            --focus-ring: #6B1D5C;
+            --font-scale: 1;
+            --para-spacing: 1.25em;
+            --line-height: 1.65;
+            --font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', Verdana, sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0B1120;
+            --bg-secondary: #1E293B;
+            --bg-accent: #0F172A;
+            --text-primary: #F8FAFC;
+            --text-secondary: #E2E8F0;
+            --brand-primary: #7DD3FC;
+            --brand-acacia: #F0ABFC;
+            --brand-gold: #FDE047;
+            --status-ok-bg: #0C4A6E;
+            --status-ok-border: #7DD3FC;
+            --status-warn-bg: #451A03;
+            --status-warn-border: #FCD34D;
+            --status-crit-bg: #450A0A;
+            --status-crit-border: #FCA5A5;
+            --border-color: #64748B;
+            --focus-ring: #F0ABFC;
+        }
+
+        [data-theme="high-contrast"] {
+            --bg-primary: #000000;
+            --bg-secondary: #000000;
+            --bg-accent: #121212;
+            --text-primary: #FFFFFF;
+            --text-secondary: #FFFF00;
+            --brand-primary: #00FFFF;
+            --brand-acacia: #FFFF00;
+            --brand-gold: #00FFFF;
+            --status-ok-bg: #000000;
+            --status-ok-border: #00FFFF;
+            --status-warn-bg: #000000;
+            --status-warn-border: #FFFF00;
+            --status-crit-bg: #000000;
+            --status-crit-border: #FF6B6B;
+            --border-color: #FFFFFF;
+            --focus-ring: #FFFF00;
+        }
+
+        [data-dyslexic="true"] {
+            --font-family: 'Trebuchet MS', Verdana, Arial, sans-serif;
+            letter-spacing: 0.06em;
+            word-spacing: 0.14em;
+            --line-height: 1.85;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: calc(20px * var(--font-scale));
+            line-height: var(--line-height);
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        /* Sección 4.12: Espaciado real entre párrafos mediante CSS sin líneas en blanco */
+        p {
+            margin-bottom: var(--para-spacing);
+        }
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Enlace de salto para navegación por teclado y lectores de pantalla */
+        .skip-link {
+            position: absolute;
+            top: -60px;
+            left: 0;
+            background: var(--brand-acacia);
+            color: #FFFFFF;
+            padding: 12px 20px;
+            z-index: 2000;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 0 0 8px 0;
+        }
+        .skip-link:focus {
+            top: 0;
+            outline: 4px solid var(--focus-ring);
+        }
+
+        /* Barra Superior de Accesibilidad */
+        .a11y-toolbar {
+            background-color: var(--bg-secondary);
+            border-bottom: 3px solid var(--brand-acacia);
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .toolbar-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .btn-tool {
+            background-color: var(--bg-accent);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            padding: 0.45rem 0.85rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85em;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-tool:hover, .btn-tool:focus {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
+            border-color: var(--brand-primary);
+        }
+
+        .btn-tool[aria-pressed="true"] {
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            border-color: var(--brand-acacia);
+        }
+
+        [data-theme="high-contrast"] .btn-tool[aria-pressed="true"],
+        [data-theme="dark"] .btn-tool[aria-pressed="true"] {
+            color: #000000;
+        }
+
+        /* Barra de progreso */
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-accent);
+        }
+        .progress-fill {
+            height: 100%;
+            width: 16.66%;
+            background: var(--brand-acacia);
+            transition: width 0.25s ease;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 2rem 1.25rem 4rem;
+        }
+
+        /* Encabezado Principal limpio sin tramas ni degradados (Sección 4.8) */
+        header.session-header {
+            background-color: var(--bg-secondary);
+            border: 3px solid var(--brand-acacia);
+            border-left: 12px solid var(--brand-acacia);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .unit-tag {
+            display: inline-block;
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            padding: 0.3rem 0.9rem;
+            border-radius: 6px;
+            font-size: 0.8em;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.75rem;
+        }
+
+        [data-theme="high-contrast"] .unit-tag,
+        [data-theme="dark"] .unit-tag {
+            color: #000000;
+        }
+
+        h1 {
+            font-size: 1.75em;
+            line-height: 1.25;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        h2 {
+            font-size: 1.4em;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            color: var(--brand-primary);
+            border-bottom: 3px solid var(--border-color);
+            padding-bottom: 0.4rem;
+        }
+
+        h3 {
+            font-size: 1.15em;
+            line-height: 1.35;
+            margin-bottom: 0.6rem;
+            color: var(--brand-acacia);
+        }
+
+        /* Navegación de Pestañas con soporte de teclado (Sección 6 ACACIA) */
+        nav.tabs-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background-color: var(--bg-secondary);
+            padding: 0.75rem;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+        }
+
+        .tab-btn {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+            padding: 0.75rem 0.65rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.85em;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .tab-btn:hover, .tab-btn:focus {
+            outline: 3px solid var(--focus-ring);
+            outline-offset: 2px;
+            border-color: var(--brand-acacia);
+        }
+
+        .tab-btn[aria-selected="true"] {
+            background-color: var(--brand-primary);
+            color: #FFFFFF;
+            border-color: var(--brand-primary);
+        }
+
+        [data-theme="high-contrast"] .tab-btn[aria-selected="true"],
+        [data-theme="dark"] .tab-btn[aria-selected="true"] {
+            color: #000000;
+        }
+
+        section.tab-panel {
+            display: none;
+        }
+        section.tab-panel.active {
+            display: block;
+        }
+
+        .content-card {
+            background-color: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .callout-box {
+            background-color: var(--bg-accent);
+            border: 2px solid var(--brand-primary);
+            border-left: 8px solid var(--brand-primary);
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1.25rem 0;
+        }
+
+        .callout-warn {
+            background-color: var(--status-warn-bg);
+            border-color: var(--status-warn-border);
+            border-left-width: 8px;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        .item-card {
+            background-color: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-top: 6px solid var(--brand-acacia);
+            border-radius: 10px;
+            padding: 1.35rem;
+        }
+
+        .badge-label {
+            display: inline-block;
+            border: 2px solid var(--brand-primary);
+            color: var(--brand-primary);
+            font-weight: 700;
+            font-size: 0.75em;
+            padding: 0.15rem 0.55rem;
+            border-radius: 4px;
+            margin-bottom: 0.6rem;
+            text-transform: uppercase;
+        }
+
+        /* Pirámide de Kelsen Estructurada Accesible (Sin depender solo del color) */
+        .kelsen-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            margin: 1.25rem 0;
+        }
+
+        .kelsen-tier {
+            background-color: var(--bg-primary);
+            border: 2px solid var(--text-primary);
+            border-left: 10px solid var(--brand-acacia);
+            border-radius: 8px;
+            padding: 1.15rem 1.35rem;
+            margin: 0 auto;
+        }
+        .kelsen-tier-1 { width: 76%; border-left-color: var(--status-crit-border); background-color: var(--status-crit-bg); }
+        .kelsen-tier-2 { width: 84%; border-left-color: var(--status-warn-border); background-color: var(--status-warn-bg); }
+        .kelsen-tier-3 { width: 92%; border-left-color: var(--brand-primary); background-color: var(--bg-accent); }
+        .kelsen-tier-4 { width: 100%; border-left-color: var(--status-ok-border); background-color: var(--status-ok-bg); }
+
+        @media (max-width: 768px) {
+            .kelsen-tier-1, .kelsen-tier-2, .kelsen-tier-3, .kelsen-tier-4 { width: 100%; }
+        }
+
+        figure.scene-description {
+            background-color: var(--bg-accent);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin: 1rem 0 1.25rem;
+        }
+
+        figure.scene-description figcaption {
+            font-weight: 700;
+            color: var(--brand-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Tablas Simples Bidimensionales (Secciones 4.2 y 4.5 ACACIA) */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.25rem 0;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        table.accessible-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            background-color: var(--bg-secondary);
+        }
+
+        table.accessible-table caption {
+            padding: 0.85rem 1rem;
+            font-weight: 700;
+            text-align: left;
+            background-color: var(--bg-accent);
+            border-bottom: 2px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        table.accessible-table th {
+            background-color: var(--brand-primary);
+            color: #FFFFFF;
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-color);
+            font-weight: 700;
+        }
+
+        [data-theme="high-contrast"] table.accessible-table th,
+        [data-theme="dark"] table.accessible-table th {
+            color: #000000;
+        }
+
+        table.accessible-table td {
+            padding: 0.85rem 1rem;
+            border: 1px solid var(--border-color);
+            vertical-align: top;
+        }
+
+        table.accessible-table tbody tr:nth-child(even) {
+            background-color: var(--bg-primary);
+        }
+
+        /* Formularios y Controles Interactivos */
+        .field-block {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+        }
+
+        select, input[type="text"], textarea {
+            width: 100%;
+            padding: 0.65rem;
+            border-radius: 8px;
+            border: 2px solid var(--text-primary);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.9em;
+        }
+
+        select:focus, input[type="text"]:focus, textarea:focus {
+            outline: 4px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .btn-action {
+            background-color: var(--brand-acacia);
+            color: #FFFFFF;
+            border: 2px solid var(--brand-acacia);
+            padding: 0.75rem 1.35rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.95em;
+            cursor: pointer;
+        }
+
+        [data-theme="high-contrast"] .btn-action,
+        [data-theme="dark"] .btn-action {
+            color: #000000;
+        }
+
+        .btn-action:hover, .btn-action:focus {
+            outline: 4px solid var(--focus-ring);
+            outline-offset: 2px;
+        }
+
+        .feedback-panel {
+            margin-top: 1.15rem;
+            padding: 1.15rem;
+            border-radius: 8px;
+            border: 3px solid var(--brand-primary);
+            background-color: var(--bg-accent);
+            display: none;
+        }
+        .feedback-panel.show {
+            display: block;
+        }
+
+        ul.acacia-bullets, ol.acacia-list {
+            padding-left: 1.75rem;
+        }
+        ul.acacia-bullets li, ol.acacia-list li {
+            margin-bottom: 0.6rem;
+        }
+        ul.acacia-bullets li::marker, ol.acacia-list li::marker {
+            color: var(--brand-acacia);
+            font-weight: 700;
+        }
+
+        .panel-footer {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1.25rem;
+            border-top: 2px solid var(--border-color);
+        }
+
+        kbd {
+            background-color: var(--bg-accent);
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            padding: 0.1rem 0.45rem;
+            font-family: monospace;
+            font-size: 0.9em;
+            font-weight: 700;
+        }
+
+        @media (max-width: 680px) {
+            body { font-size: calc(18px * var(--font-scale)); }
+        }
+    </style>
+</head>
+<body>
+    <a href="#contenido-principal" class="skip-link">Saltar directamente al contenido principal de la Sesión 06</a>
+
+    <!-- Barra Universal de Accesibilidad (WCAG / UDL / ACACIA) -->
+    <div class="a11y-toolbar" role="region" aria-label="Barra de herramientas de accesibilidad y personalización">
+        <div class="toolbar-group">
+            <span style="font-weight: 700; font-size: 0.85em;">Accesibilidad:</span>
+            <button type="button" class="btn-tool" id="btn-dec-font" aria-label="Disminuir tamaño de letra">A−</button>
+            <button type="button" class="btn-tool" id="btn-inc-font" aria-label="Aumentar tamaño de letra">A+</button>
+            <button type="button" class="btn-tool" id="btn-dyslexia" aria-pressed="false">Lectura Fácil (Dislexia)</button>
+            <button type="button" class="btn-tool" id="btn-theme">Contraste: Estándar</button>
+        </div>
+        <div class="toolbar-group">
+            <button type="button" class="btn-tool" id="btn-read" aria-label="Escuchar narración de la sección actual">🔊 Narrar sección</button>
+            <button type="button" class="btn-tool" id="btn-stop-read" style="display:none;" aria-label="Detener narración en voz alta">⏹ Detener voz</button>
+        </div>
+    </div>
+
+    <div class="progress-track" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="6" aria-label="Progreso de módulos de la Sesión 06">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <main id="contenido-principal" class="container">
+        <!-- Encabezado Único (Sección 4.3 ACACIA) -->
+        <header class="session-header">
+            <span class="unit-tag">Unidad III · Sesión 06 · Seguridad e Higiene Laboral</span>
+            <h1>Marco Jurídico Nacional y Organismos Reguladores</h1>
+            <p>
+                Recurso didáctico interactivo configurado bajo criterios de accesibilidad digital (tipografía sin gracias, alto contraste independiente del color, pirámide normativa estructurada, tablas simples bidimensionales y navegación integral por teclado).
+            </p>
+        </header>
+
+        <!-- Navegación entre las 6 secciones temáticas -->
+        <nav class="tabs-nav" role="tablist" aria-label="Secciones de la Sesión 06 (Use flechas izquierda y derecha para navegar)">
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-1" aria-selected="true" aria-controls="panel-1" tabindex="0">1. Constitución y Estado</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-2" aria-selected="false" aria-controls="panel-2" tabindex="-1">2. División de Poderes</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-3" aria-selected="false" aria-controls="panel-3" tabindex="-1">3. Ley, Reglamento y NOM</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-4" aria-selected="false" aria-controls="panel-4" tabindex="-1">4. Pirámide de Kelsen</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-5" aria-selected="false" aria-controls="panel-5" tabindex="-1">5. Organismos SST</button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-6" aria-selected="false" aria-controls="panel-6" tabindex="-1">6. Guía ACACIA / UDL</button>
+        </nav>
+
+        <!-- ======================================================================
+             SECCIÓN 1: ORGANIZACIÓN TERRITORIAL Y CONSTITUCIÓN POLÍTICA
+             ====================================================================== -->
+        <section id="panel-1" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-1" tabindex="0">
+            <div class="content-card">
+                <h2>1. Estructura Territorial y Carta Magna de México</h2>
+                <div class="grid-cards">
+                    <article class="item-card">
+                        <span class="badge-label">Organización Federal</span>
+                        <h3>La República Mexicana y sus Entidades</h3>
+                        <p>
+                            México está conformado por <strong>32 entidades federativas (estados)</strong>. A su vez, cada estado está constituido internamente por <strong>municipios</strong> (por ejemplo, el estado de Yucatán se integra por 106 municipios, entre ellos Mérida, Progreso, Umán, Kanasín, Valladolid, Izamal, Tizimín y Tekax).
+                        </p>
+                    </article>
+
+                    <article class="item-card">
+                        <span class="badge-label">Ley Suprema</span>
+                        <h3>Constitución Política (Carta Magna de 1917)</h3>
+                        <p>
+                            Es el <strong>marco político y legal fundamental</strong> para la organización y relación del gobierno federal con los estados de México, los ciudadanos y todas las personas que viven o visitan el país.
+                        </p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>2. Estructura de la Constitución: Parte Dogmática, Orgánica y Art. 29</h2>
+                <div class="grid-cards">
+                    <article class="item-card">
+                        <span class="badge-label">Artículos 1 al 29</span>
+                        <h3>Parte Dogmática</h3>
+                        <p>
+                            Establece la declaración de los derechos humanos y garantías individuales fundamentales:
+                        </p>
+                        <ul class="acacia-bullets">
+                            <li>Derecho a la educación otorgada por el Estado de manera laica y gratuita (Art. 3°).</li>
+                            <li>Derecho a un medio ambiente adecuado para el desarrollo y bienestar (Art. 4°).</li>
+                            <li>Derecho al trabajo digno y socialmente útil, con jornada máxima de 8 horas (Art. 123).</li>
+                        </ul>
+                    </article>
+
+                    <article class="item-card">
+                        <span class="badge-label">Artículos 30 al 136</span>
+                        <h3>Parte Orgánica</h3>
+                        <p>
+                            Refiere a la forma de gobierno, división de los tres poderes y atribuciones de los órganos del Estado:
+                        </p>
+                        <ul class="acacia-bullets">
+                            <li>Define al gobierno mexicano como una <strong>república federal, representativa y popular</strong>.</li>
+                            <li>Establece que los Poderes de la Unión se dividen en <strong>Ejecutivo, Legislativo y Judicial</strong>.</li>
+                            <li>Prohíbe la reelección del Presidente de la República.</li>
+                        </ul>
+                    </article>
+
+                    <article class="item-card">
+                        <span class="badge-label">Estado de Excepción</span>
+                        <h3>Artículo 29 Constitucional</h3>
+                        <p>
+                            En casos de invasión, perturbación grave de la paz pública o cualquier otro que ponga a la sociedad en grave peligro o conflicto, el Presidente de la República —con aprobación del Congreso de la Unión— puede restringir o suspender garantías individuales de manera temporal.
+                        </p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <span>Sección 1 de 6</span>
+                <button type="button" class="btn-action" onclick="activateTab(2)">Continuar a División de Poderes →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 2: DIVISIÓN DE PODERES DE LA UNIÓN
+             ====================================================================== -->
+        <section id="panel-2" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-2" tabindex="0">
+            <div class="content-card">
+                <h2>División de los Poderes de la Unión en México</h2>
+                <p>
+                    El supremo poder de la Federación se divide para su ejercicio en tres poderes independientes que crean, ejecutan y hacen cumplir el marco normativo de la seguridad y salud en el trabajo:
+                </p>
+
+                <div class="grid-cards">
+                    <article class="item-card">
+                        <span class="badge-label">Poder 01 · Gobernar</span>
+                        <h3>Poder Ejecutivo</h3>
+                        <p>
+                            <strong>¿Quiénes lo conforman?</strong> El Presidente de la República (nivel federal), los Gobernadores (nivel estatal) y los Presidentes Municipales (nivel municipal).
+                        </p>
+                        <p>
+                            <strong>Función principal:</strong> Gobernar y administrar los recursos públicos para invertirlos en el desarrollo social, político y económico, además de expedir reglamentos y vigilar el cumplimiento de las leyes a través de secretarías como la STPS y la SSA.
+                        </p>
+                    </article>
+
+                    <article class="item-card">
+                        <span class="badge-label">Poder 02 · Crear Leyes</span>
+                        <h3>Poder Legislativo</h3>
+                        <p>
+                            <strong>¿Quiénes lo conforman?</strong> El Congreso de la Unión, integrado por la Cámara de Senadores y la Cámara de Diputados.
+                        </p>
+                        <p>
+                            <strong>Función principal:</strong> Elaborar, modificar o derogar leyes federales (como la Ley Federal del Trabajo) que expresan garantías, obligaciones y la estructura normativa para garantizar el desarrollo con orden y paz.
+                        </p>
+                    </article>
+
+                    <article class="item-card">
+                        <span class="badge-label">Poder 03 · Aplicar Justicia</span>
+                        <h3>Poder Judicial</h3>
+                        <p>
+                            <strong>¿Quiénes lo conforman?</strong> Los Ministros de la Suprema Corte de Justicia de la Nación (SCJN), los Magistrados y los Jueces.
+                        </p>
+                        <p>
+                            <strong>Función principal:</strong> Hacer valer la Ley e impartir justicia, catalogando delitos (del fuero común o federal) y determinando resoluciones o sentencias ante incumplimientos normativos.
+                        </p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(1)">← Anterior: Constitución y Estado</button>
+                <button type="button" class="btn-action" onclick="activateTab(3)">Continuar a Ley, Reglamento y NOM →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 3: LEY, DECRETO, REGLAMENTO Y NORMA (EJERCICIO 07)
+             ====================================================================== -->
+        <section id="panel-3" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-3" tabindex="0">
+            <div class="content-card">
+                <h2>Ejercicio 07: Cuadro Comparativo de Ley, Decreto, Reglamento y Norma</h2>
+                <p>
+                    En seguridad y salud en el trabajo (SST), los instrumentos jurídicos se distinguen por su autoridad emisora, nivel de detalle técnico y jerarquía:
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 1. Comparación jurídica entre Ley, Decreto, Reglamento y Norma Oficial Mexicana (NOM/NMX)</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Criterio</th>
+                                <th scope="col">Ley</th>
+                                <th scope="col">Decreto (Presidencial / Legislativo)</th>
+                                <th scope="col">Reglamento</th>
+                                <th scope="col">Norma (NOM / NMX)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Definición</th>
+                                <td>Precepto jurídico de carácter general, obligatorio y permanente que establece derechos y obligaciones fundamentales en materia laboral y de salud.</td>
+                                <td>Resolución o mandato con fuerza de ley (Decreto Legislativo) o de carácter administrativo (Decreto Ejecutivo) que resuelve situaciones específicas, reformas o medidas urgentes.</td>
+                                <td>Conjunto de disposiciones administrativas que detallan, desarrollan y facilitan la aplicación práctica de una ley.</td>
+                                <td>Especificación técnica de observancia obligatoria (<strong>NOM</strong>) o voluntaria (<strong>NMX</strong>) que establece parámetros, métodos y requisitos puntuales de seguridad.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">¿Quién la emite?</th>
+                                <td>Poder Legislativo (Congreso de la Unión).</td>
+                                <td>El Presidente de la República (Poder Ejecutivo) o el Congreso de la Unión (Poder Legislativo).</td>
+                                <td>Poder Ejecutivo (Presidente de la República).</td>
+                                <td>Dependencias gubernamentales especializadas (ej. STPS, SSA) a través de Comités Consultivos Nacionales de Normalización.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Nivel de detalle</th>
+                                <td><strong>General:</strong> Define principios básicos, derechos, obligaciones generales y sanciones macro.</td>
+                                <td><strong>Específico / Ejecutivo:</strong> Creación de órganos, reformas, declaratorias de emergencia o promulgaciones concretas.</td>
+                                <td><strong>Intermedio:</strong> Organiza procedimientos, responsabilidades administrativas y mecanismos de aplicación de la Ley.</td>
+                                <td><strong>Muy específico / Técnico:</strong> Fija límites máximos permisibles, equipos requeridos, frecuencias de revisión y criterios exactos.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Jerarquía jurídica</th>
+                                <td>Superior (solo por debajo de la Constitución y Tratados Internacionales).</td>
+                                <td>Media-Alta (si es decreto legislativo se equipara a la ley; si es ejecutivo está debajo de la ley y encima o a la par del reglamento).</td>
+                                <td>Media (subordinado a la Ley y a los decretos legislativos; no puede contradecirlos).</td>
+                                <td>Operativa / Técnica (subordinada a todas las anteriores).</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Ejemplos en SST</th>
+                                <td>Ley Federal del Trabajo (LFT).</td>
+                                <td>Decreto por el que se reforman disposiciones de la LFT en materia de teletrabajo o tabla de enfermedades.</td>
+                                <td>Reglamento Federal de Seguridad y Salud en el Trabajo (RFSST).</td>
+                                <td>NOM-001-STPS-2008, NOM-017-STPS-2008, NOM-019-STPS-2011.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Anatomía de una Norma Oficial Mexicana (NOM-001-STPS-2008) -->
+            <div class="content-card">
+                <h2>Anatomía de una Norma Oficial Mexicana (Ejemplo: NOM-001-STPS-2008)</h2>
+                <p>
+                    Al consultar una Norma publicada en el <strong>Diario Oficial de la Federación (DOF)</strong>, identifica sus componentes estructurales:
+                </p>
+
+                <div class="grid-cards">
+                    <article class="item-card">
+                        <span class="badge-label">Encabezado Oficial</span>
+                        <h3>Nomenclatura y Secretaría Emisora</h3>
+                        <ul class="acacia-bullets">
+                            <li><strong>Secretaría emisora:</strong> Secretaría del Trabajo y Previsión Social (STPS).</li>
+                            <li><strong>Nomenclatura:</strong> <code>NOM-001-STPS-2008</code> (Tipo de norma, número consecutivo, dependencia y año de expedición).</li>
+                            <li><strong>Título:</strong> <em>Edificios, locales, instalaciones y áreas en los centros de trabajo - Condiciones de seguridad</em>.</li>
+                            <li><strong>Considerandos:</strong> Fundamento legal y aprobación previa por el Comité Consultivo Nacional de Normalización de Seguridad y Salud en el Trabajo.</li>
+                        </ul>
+                    </article>
+
+                    <article class="item-card">
+                        <span class="badge-label">Estructura Técnica</span>
+                        <h3>Capítulos Principales de la Norma</h3>
+                        <ol class="acacia-list">
+                            <li><strong>Objetivo:</strong> Establecer las condiciones de seguridad de edificios, locales e instalaciones para prevenir riesgos.</li>
+                            <li><strong>Campo de aplicación:</strong> Rige en todo el territorio nacional y aplica en todos los centros de trabajo.</li>
+                            <li><strong>Referencias:</strong> Otras NOM vinculadas (ej. <code>NOM-026-STPS-1998</code> sobre colores y señales de seguridad).</li>
+                            <li><strong>Definiciones:</strong> Conceptos técnicos precisos (<em>alcayata, ancla, autoridad laboral, centro de trabajo, condición insegura</em>).</li>
+                            <li><strong>Obligaciones:</strong> Capítulos separados para <em>Obligaciones del patrón</em> y <em>Obligaciones de los trabajadores</em>, seguidos de requisitos técnicos, verificación y vigilancia.</li>
+                        </ol>
+                    </article>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(2)">← Anterior: División de Poderes</button>
+                <button type="button" class="btn-action" onclick="activateTab(4)">Continuar a Pirámide de Kelsen →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 4: PIRÁMIDE DE KELSEN APLICADA A LA SST
+             ====================================================================== -->
+        <section id="panel-4" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-4" tabindex="0">
+            <div class="content-card">
+                <h2>Jerarquía del Orden Jurídico: Pirámide de Kelsen Aplicada a la SST</h2>
+                <p>
+                    La Pirámide de Kelsen ordena las normas jurídicas de mayor a menor jerarquía. Conforme se desciende en la pirámide, aumenta el nivel de <strong>especificidad y detalle técnico</strong>:
+                </p>
+
+                <div class="kelsen-stack" role="region" aria-label="Niveles jerárquicos de la Pirámide de Kelsen en Seguridad y Salud en el Trabajo">
+                    <article class="kelsen-tier kelsen-tier-1">
+                        <span class="badge-label">Nivel 1 · Mayor Jerarquía</span>
+                        <h3>1. CONSTITUCIÓN POLÍTICA (Art. 123)</h3>
+                        <p>Reconoce el derecho fundamental a un trabajo digno, seguro y saludable, y faculta al Estado para expedir leyes laborales y de previsión social.</p>
+                    </article>
+
+                    <article class="kelsen-tier kelsen-tier-2">
+                        <span class="badge-label">Nivel 2 · El «Qué»</span>
+                        <h3>2. LEY (Ejemplo: Ley Federal del Trabajo — LFT)</h3>
+                        <p>Establece la obligación general del patrón de prevenir riesgos de trabajo, instalar medidas de seguridad y proporcionar equipo de protección.</p>
+                    </article>
+
+                    <article class="kelsen-tier kelsen-tier-3">
+                        <span class="badge-label">Nivel 3 · El «Cómo Administrativo»</span>
+                        <h3>3. REGLAMENTO (Ejemplo: Reglamento Federal de SST — RFSST)</h3>
+                        <p>Detalla cómo se organiza administrativamente la obligación legal: comisiones mixtas, diagnósticos de seguridad, programas y avisos de accidentes.</p>
+                    </article>
+
+                    <article class="kelsen-tier kelsen-tier-4">
+                        <span class="badge-label">Nivel 4 · El «Con Qué y Cuánto Técnico» (Mayor Especificidad)</span>
+                        <h3>4. NORMA OFICIAL MEXICANA (Ejemplo: NOM-017-STPS)</h3>
+                        <p>Especifica requisitos técnicos exactos de seguridad, selección, uso y mantenimiento del equipo de protección personal (EPP) según cada riesgo.</p>
+                    </article>
+                </div>
+
+                <!-- Verificador Rápido de Jerarquía -->
+                <div class="callout-box" style="margin-top: 1.5rem;">
+                    <h3>Comprobación Rápida de Jerarquía Normativa</h3>
+                    <div class="field-block">
+                        <label for="sel-kelsen">Si una empresa necesita saber las especificaciones técnicas exactas de los lentes y guantes para manejar ácidos en un laboratorio, ¿qué instrumento jurídico consulta?</label>
+                        <select id="sel-kelsen">
+                            <option value="">-- Selecciona el nivel normativo --</option>
+                            <option value="const">1. La Constitución Política (Art. 123)</option>
+                            <option value="ley">2. La Ley Federal del Trabajo (LFT)</option>
+                            <option value="reg">3. El Reglamento Federal de Seguridad y Salud en el Trabajo</option>
+                            <option value="nom">4. La Norma Oficial Mexicana correspondiente (ej. NOM-017-STPS / NOM-005-STPS)</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn-action" onclick="validarKelsen()">Verificar Nivel Jurídico</button>
+                    <div id="fb-kelsen" class="feedback-panel" role="status" aria-live="polite"></div>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(3)">← Anterior: Ley, Reglamento y NOM</button>
+                <button type="button" class="btn-action" onclick="activateTab(5)">Continuar a Organismos Reguladores →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 5: EJERCICIO 08 - ORGANISMOS NACIONALES E INTERNACIONALES
+             ====================================================================== -->
+        <section id="panel-5" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-5" tabindex="0">
+            <div class="content-card">
+                <h2>Ejercicio 08: Organismos Reguladores Nacionales e Internacionales en SST</h2>
+                <p>
+                    Cuadro comparativo integral de los 8 organismos clave en materia de seguridad, higiene, salud ocupacional y normalización técnica:
+                </p>
+
+                <h3>A. Organismos Nacionales (México)</h3>
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 2. Organismos nacionales reguladores y de seguridad social en México</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Siglas</th>
+                                <th scope="col">Nombre Completo</th>
+                                <th scope="col">Ámbito de Actuación</th>
+                                <th scope="col">Función Principal</th>
+                                <th scope="col">Ejemplos de Contribuciones o Actividades</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>STPS</strong></td>
+                                <td>Secretaría del Trabajo y Previsión Social</td>
+                                <td>Nacional (México) — Gubernamental y regulatorio.</td>
+                                <td>Vigilar el cumplimiento de la legislación laboral, emitir normativas de seguridad e higiene y promover condiciones dignas de trabajo.</td>
+                                <td>Emisión y vigilancia de las Normas Oficiales Mexicanas (NOM-STPS), como la NOM-019 (Comisiones de Seguridad e Higiene) o la NOM-035 (Factores de riesgo psicosocial).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>SSA</strong></td>
+                                <td>Secretaría de Salud</td>
+                                <td>Nacional (México) — Gubernamental y sanitario.</td>
+                                <td>Establecer políticas públicas de prevención de enfermedades, promoción de la salud y control sanitario en el entorno laboral.</td>
+                                <td>Vigilancia epidemiológica de enfermedades laborales, regulación sanitaria en centros de trabajo y campañas de vacunación o prevención en empresas.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>IMSS</strong></td>
+                                <td>Instituto Mexicano del Seguro Social</td>
+                                <td>Nacional (México) — Seguridad social.</td>
+                                <td>Brindar atención médica, rehabilitación, prestaciones económicas y asesoría preventiva en riesgos de trabajo a trabajadores afiliados.</td>
+                                <td>Calificación de accidentes y enfermedades de trabajo, pago de incapacidades y programas preventivos como <strong>ELSSA</strong> (Entornos Laborales Seguros y Saludables).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 style="margin-top: 1.75rem;">B. Organismos Internacionales y de Referencia Científica</h3>
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 3. Organismos internacionales y técnicos de referencia en seguridad e higiene ocupacional</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Siglas</th>
+                                <th scope="col">Nombre Completo</th>
+                                <th scope="col">Ámbito de Actuación</th>
+                                <th scope="col">Función Principal</th>
+                                <th scope="col">Ejemplos de Contribuciones o Actividades</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>OIT</strong></td>
+                                <td>Organización Internacional del Trabajo</td>
+                                <td>Internacional (Global — agencia especializada de la ONU).</td>
+                                <td>Fomentar la justicia social y los derechos laborales mediante el establecimiento de normas internacionales del trabajo.</td>
+                                <td>Adopción de convenios internacionales vinculantes (ej. Convenio 155 sobre seguridad y salud de los trabajadores) y guías técnicas de prevención.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>NIOSH</strong></td>
+                                <td>National Institute for Occupational Safety and Health</td>
+                                <td>Nacional (EE. UU., con amplia influencia internacional) — Científico y de investigación.</td>
+                                <td>Realizar investigaciones científicas y emitir recomendaciones técnicas para prevenir lesiones y enfermedades relacionadas con el trabajo.</td>
+                                <td>Publicación de Límites de Exposición Recomendados (<strong>REL</strong>), guías de manejo manual de cargas (Ecuación de NIOSH) y certificación de respiradores (N95).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>OSHA</strong></td>
+                                <td>Occupational Safety and Health Administration</td>
+                                <td>Nacional (EE. UU., referencia regulatoria global) — Gubernamental y fiscalizador.</td>
+                                <td>Garantizar condiciones de trabajo seguras y saludables mediante la creación y aplicación obligatoria de estándares e inspecciones.</td>
+                                <td>Creación de estándares legales (29 CFR 1910), inspecciones en centros de trabajo, imposición de multas y programas de capacitación (OSHA 10 y 30 horas).</td>
+                            </tr>
+                            <tr>
+                                <td><strong>ACGIH</strong></td>
+                                <td>American Conference of Governmental Industrial Hygienists</td>
+                                <td>Internacional — Asociación científica privada sin fines de lucro.</td>
+                                <td>Desarrollar directrices científicas y valores límite de exposición para agentes químicos y físicos en el ambiente laboral.</td>
+                                <td>Publicación anual de los Valores Límite Umbral (<strong>TLV</strong> — Threshold Limit Values) e Índices Biológicos de Exposición (<strong>BEI</strong>), base para normativas mundiales.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>ISO</strong></td>
+                                <td>International Organization for Standardization</td>
+                                <td>Internacional (Global) — Organismo no gubernamental.</td>
+                                <td>Desarrollar y publicar estándares internacionales voluntarios que garanticen la calidad, seguridad y eficiencia en procesos y sistemas.</td>
+                                <td>Creación de la norma <strong>ISO 45001</strong> (Sistemas de gestión de la seguridad y salud en el trabajo), certificable en organizaciones de cualquier sector.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="callout-box callout-warn" style="margin-top: 1.5rem;">
+                    <h3>Síntesis de Semejanzas y Diferencias Clave (Punto 3 del Ejercicio 08)</h3>
+                    <ul class="acacia-bullets">
+                        <li><strong>Semejanza fundamental:</strong> Todos comparten el objetivo de proteger la vida, integridad física y salud mental de las personas trabajadoras mediante criterios técnicos y preventivos.</li>
+                        <li><strong>Diferencia de obligatoriedad legal:</strong> Organismos gubernamentales como <strong>STPS, SSA, IMSS y OSHA</strong> emiten y vigilan normas obligatorias con capacidad de inspección o sanción en su país; en cambio, <strong>NIOSH, ACGIH e ISO</strong> generan recomendaciones científicas, valores umbral o estándares voluntarios certificables (aunque muchos países adoptan los TLV de ACGIH o las normas ISO en su legislación nacional).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(4)">← Anterior: Pirámide de Kelsen</button>
+                <button type="button" class="btn-action" onclick="activateTab(6)">Ver Guía ACACIA / UDL →</button>
+            </div>
+        </section>
+
+        <!-- ======================================================================
+             SECCIÓN 6: CUMPLIMIENTO DE PAUTAS ACACIA / UDL / WCAG
+             ====================================================================== -->
+        <section id="panel-6" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-6" tabindex="0">
+            <div class="content-card">
+                <h2>Configuración de Accesibilidad Digital (Pautas ACACIA / WCAG)</h2>
+                <p>
+                    Este recurso web HTML5 aplica los criterios de diseño accesible del Proyecto ACACIA y los estándares WCAG:
+                </p>
+
+                <div class="table-wrapper">
+                    <table class="accessible-table">
+                        <caption>Tabla 4. Verificación de criterios de accesibilidad digital en la Sesión 06</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Criterio ACACIA / WCAG</th>
+                                <th scope="col">Implementación Técnica en este Recurso</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Tipografía sin gracias y tamaño mínimo (&ge;14 pt)</strong></td>
+                                <td>Fuente <code>Trebuchet MS</code> en tamaño base de 20 px escalable hasta 28 px, asegurando lectura cómoda en aula y computadora.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Independencia del color en jerarquías</strong></td>
+                                <td>La Pirámide de Kelsen combina numeración explícita (Niveles 1 a 4), etiquetas textuales de función (<em>El Qué, El Cómo, El Con Qué</em>) y bordes diferenciados.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tablas comparativas simples bidimensionales</strong></td>
+                                <td>Las tablas de Ley/Reglamento/NOM y Organismos Nacionales/Internacionales emplean encabezados <code>&lt;th scope="col"&gt;</code> y <code>&lt;th scope="row"&gt;</code> sin celdas combinadas.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Navegación integral por teclado y voz</strong></td>
+                                <td>Soporte para <kbd>Tab</kbd>, <kbd>Flecha Izquierda</kbd> / <kbd>Flecha Derecha</kbd> entre secciones y atajo <kbd>Alt</kbd>+<kbd>L</kbd> para narración en voz alta.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <button type="button" class="btn-tool" onclick="activateTab(5)">← Anterior: Organismos SST</button>
+                <button type="button" class="btn-action" onclick="activateTab(1)">↻ Volver a la Sección 1</button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const totalTabs = 6;
+        const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+
+        function activateTab(tabIndex) {
+            stopSpeech();
+            for (let i = 1; i <= totalTabs; i++) {
+                const panel = document.getElementById(`panel-${i}`);
+                const btn = document.getElementById(`tab-btn-${i}`);
+                const isSelected = (i === tabIndex);
+
+                panel.classList.toggle('active', isSelected);
+                btn.setAttribute('aria-selected', isSelected);
+                btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+            }
+
+            const progressFill = document.getElementById('progress-fill');
+            const progressTrack = progressFill.parentElement;
+            progressFill.style.width = `${(tabIndex / totalTabs) * 100}%`;
+            progressTrack.setAttribute('aria-valuenow', tabIndex);
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Navegación por teclado en pestañas
+        tabButtons.forEach((btn, idx) => {
+            btn.addEventListener('click', () => activateTab(idx + 1));
+            btn.addEventListener('keydown', (e) => {
+                let targetIdx = null;
+                if (e.key === 'ArrowRight') {
+                    targetIdx = (idx + 1) % totalTabs;
+                } else if (e.key === 'ArrowLeft') {
+                    targetIdx = (idx - 1 + totalTabs) % totalTabs;
+                } else if (e.key === 'Home') {
+                    targetIdx = 0;
+                } else if (e.key === 'End') {
+                    targetIdx = totalTabs - 1;
+                }
+                if (targetIdx !== null) {
+                    e.preventDefault();
+                    activateTab(targetIdx + 1);
+                    tabButtons[targetIdx].focus();
+                }
+            });
+        });
+
+        // Escalado de fuente accesible
+        let currentScale = 1;
+        document.getElementById('btn-inc-font').addEventListener('click', () => {
+            if (currentScale < 1.45) {
+                currentScale = Math.round((currentScale + 0.1) * 10) / 10;
+                document.documentElement.style.setProperty('--font-scale', currentScale);
+            }
+        });
+
+        document.getElementById('btn-dec-font').addEventListener('click', () => {
+            if (currentScale > 0.85) {
+                currentScale = Math.round((currentScale - 0.1) * 10) / 10;
+                document.documentElement.style.setProperty('--font-scale', currentScale);
+            }
+        });
+
+        // Modo Lectura Fácil / Dislexia
+        const btnDyslexia = document.getElementById('btn-dyslexia');
+        btnDyslexia.addEventListener('click', () => {
+            const active = btnDyslexia.getAttribute('aria-pressed') === 'true';
+            btnDyslexia.setAttribute('aria-pressed', !active);
+            if (!active) {
+                document.documentElement.setAttribute('data-dyslexic', 'true');
+            } else {
+                document.documentElement.removeAttribute('data-dyslexic');
+            }
+        });
+
+        // Selector de contraste
+        const themeList = ['standard', 'dark', 'high-contrast'];
+        const themeNames = ['Contraste: Estándar', 'Contraste: Oscuro', 'Contraste: Alto AAA'];
+        let themeIdx = 0;
+
+        document.getElementById('btn-theme').addEventListener('click', (e) => {
+            themeIdx = (themeIdx + 1) % themeList.length;
+            const selected = themeList[themeIdx];
+            if (selected === 'standard') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', selected);
+            }
+            e.target.textContent = themeNames[themeIdx];
+        });
+
+        // Narración en Voz Alta (Web Speech API)
+        const btnRead = document.getElementById('btn-read');
+        const btnStopRead = document.getElementById('btn-stop-read');
+
+        function stopSpeech() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            btnRead.style.display = 'inline-flex';
+            btnStopRead.style.display = 'none';
+        }
+
+        function startSpeech() {
+            if (!('speechSynthesis' in window)) {
+                alert('Este navegador no dispone de síntesis de voz.');
+                return;
+            }
+            stopSpeech();
+            const activePanel = document.querySelector('.tab-panel.active');
+            const utterance = new SpeechSynthesisUtterance(activePanel.innerText);
+            utterance.lang = 'es-MX';
+            utterance.rate = 0.95;
+            utterance.onend = stopSpeech;
+            utterance.onerror = stopSpeech;
+
+            btnRead.style.display = 'none';
+            btnStopRead.style.display = 'inline-flex';
+            window.speechSynthesis.speak(utterance);
+        }
+
+        btnRead.addEventListener('click', startSpeech);
+        btnStopRead.addEventListener('click', stopSpeech);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.altKey && (e.key === 'l' || e.key === 'L')) {
+                e.preventDefault();
+                if (btnStopRead.style.display === 'inline-flex') {
+                    stopSpeech();
+                } else {
+                    startSpeech();
+                }
+            }
+        });
+
+        // Verificador de Pirámide de Kelsen
+        function validarKelsen() {
+            const val = document.getElementById('sel-kelsen').value;
+            const fb = document.getElementById('fb-kelsen');
+            fb.classList.add('show');
+
+            if (val === 'nom') {
+                fb.innerHTML = '<strong>[¡Correcto!]</strong> Las <strong>Normas Oficiales Mexicanas (NOM)</strong> representan el nivel técnico más específico (el «Con qué y cuánto»), estableciendo los criterios exactos para seleccionar, usar y mantener el EPP adecuado frente a sustancias químicas.';
+            } else if (!val) {
+                fb.innerHTML = '<strong>[Selección pendiente]</strong> Elige un nivel jerárquico en la lista desplegable.';
+            } else {
+                fb.innerHTML = '<strong>[Revisa la especificidad]</strong> La Constitución, la Ley y el Reglamento establecen principios generales y obligaciones administrativas; para los requisitos técnicos puntuales de equipo se consulta la <strong>Norma Oficial Mexicana (NOM)</strong>.';
+            }
+        }
+    </script>
+</body>
+</html>
